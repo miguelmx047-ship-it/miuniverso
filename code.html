@@ -1,0 +1,424 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Álbum</title>
+    <link rel="icon" type="image/png" href="imagenes/corazon.png">
+
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@400;700&display=swap" rel="stylesheet">
+
+    <style>
+        body {
+            font-family: 'Dancing Script', cursive;
+            background: linear-gradient(135deg, #f2e6ce, #e5d2b7);
+            color: #000;
+            margin: 0;
+            padding: 0;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            min-height: 100vh;
+        }
+
+        h1 {
+            font-size: 3em;
+            color: #d7ba92;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.2);
+            margin-top: 20px;
+            animation: fadeIn 2s ease-in-out;
+        }
+
+        h2 {
+            font-size: 2em;
+            color: #000;
+            margin: 20px 0;
+            animation: fadeIn 2.5s ease-in-out;
+        }
+
+        h3 { font-size: 1.6em; }
+
+        .intro {
+            text-align: center;
+            font-size: 1.3em;
+            margin: 20px;
+            max-width: 700px;
+            animation: fadeIn 3s ease-in-out;
+        }
+
+        .galeria {
+            display: flex;
+            flex-direction: column;
+            gap: 30px;
+            max-width: 800px;
+            padding: 20px;
+            margin: 20px;
+            align-items: center;
+        }
+
+        .fila {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            width: 100%;
+            justify-content: center;
+        }
+
+        .foto {
+            position: relative;
+            overflow: hidden;
+            border-radius: 10px;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.3);
+            transition: transform 0.4s ease, box-shadow 0.4s ease;
+            opacity: 0;
+            animation: fadeInUp 1.2s ease-in-out forwards;
+            background: #f1e6bd;
+        }
+
+        .foto img {
+            opacity: 0;
+            transition: opacity 0.6s ease-in-out;
+            cursor: pointer;
+        }
+
+        .foto img.mostrar { opacity: 1; }
+
+        .foto-grande img {
+            height: 300px;
+            width: 100%;
+            object-fit: cover;
+        }
+
+        .foto-pequena img {
+            height: 150px;
+            width: 100%;
+            object-fit: cover;
+        }
+
+        /* Decoraciones */
+        .decor-flores::before, .decor-estrellas::before, .decor-rosas::before,
+        .decor-mariposas::before, .decor-sol::before,
+        .decor-flores::after, .decor-estrellas::after, .decor-rosas::after,
+        .decor-mariposas::after, .decor-sol::after {
+            font-size: 1.5em;
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            animation: float 3s ease-in-out infinite;
+        }
+
+        .decor-flores::before { content: "🌸 ❤️ 🌸"; left: -50px; }
+        .decor-flores::after { content: "❤️ 🌸 ❤️"; right: -50px; animation-direction: reverse; }
+
+        .decor-estrellas::before { content: "⭐ 🌙 ⭐"; left: -50px; }
+        .decor-estrellas::after { content: "🌙 ⭐ 🌙"; right: -50px; animation-direction: reverse; }
+
+        .decor-rosas::before { content: "🌹 💋 🌹"; left: -50px; }
+        .decor-rosas::after { content: "💋 🌹 💋"; right: -50px; animation-direction: reverse; }
+
+        .decor-mariposas::before { content: "🦋 ❤️ 🦋"; left: -50px; }
+        .decor-mariposas::after { content: "❤️ 🦋 ❤️"; right: -50px; animation-direction: reverse; }
+
+        .decor-sol::before { content: "☀️ 🌸 ☀️"; left: -50px; }
+        .decor-sol::after { content: "🌸 ☀️ 🌸"; right: -50px; animation-direction: reverse; }
+
+        .mensaje {
+            text-align: center;
+            font-size: 1.4em;
+            color: #d7ba92;
+            margin: 30px;
+            max-width: 800px;
+            animation: fadeIn 3.5s ease-in-out;
+        }
+
+        /* 🎵 Música */
+        .musica-section {
+            margin-top: 80px;
+            text-align: center;
+            width: 100%;
+        }
+
+        .titulo-musica {
+            font-size: 40px;
+            margin-bottom: 50px;
+            color: #000;
+        }
+
+        .musica-contenedor {
+            display: flex;
+            justify-content: center;
+            gap: 80px;
+            margin-bottom: 40px;
+        }
+
+        .musica-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .disco { width: 230px; }
+
+        .cancion-slot {
+            margin-top: 20px;
+            width: 280px;
+            height: 60px;
+            background: #4169E1;
+            border-radius: 40px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow: hidden;
+        }
+
+        .cancion-img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            border-radius: inherit;
+        }
+
+        .dedicatoria {
+            width: 80%;
+            margin: 0 auto;
+            font-size: 22px;
+            line-height: 1.5;
+            margin-top: 40px;
+        }
+
+        /* POEMA + IMAGEN AL LADO */
+        .poema-container {
+            text-align: center;
+            margin-top: 90px;
+            position: relative;
+        }
+
+        .carta-cerrada {
+            width: 260px;
+            cursor: pointer;
+            transition: transform 0.6s ease;
+        }
+
+        .carta-cerrada:hover { transform: scale(1.05); }
+
+        .poema-fondo {
+            display: none;
+            width: 90%;
+            max-width: 650px;
+            margin: 20px auto;
+            padding: 40px;
+            background-image: url("imagenes/fondo-poema.png");
+            background-size: cover;
+            border-radius: 15px;
+            animation: aparecer 0.7s ease;
+        }
+
+        /* FLEX: TEXTO + IMAGEN */
+        .poema-flex {
+            display: flex;
+            gap: 25px;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .poema-imagen {
+            width: 130px;
+            height: 130px;
+            border-radius: 20px;
+            object-fit: cover;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.25);
+            animation: aparecer 0.7s ease;
+        }
+
+        .poema-texto h1 {
+            color: #7a4a24;
+            font-size: 50px;
+            margin-bottom: 10px;
+        }
+
+        .poema-texto p {
+            font-size: 28px;
+            color: #5c3a22;
+            line-height: 1.6;
+            width: 85%;
+            margin: auto;
+        }
+
+        @keyframes fadeIn { from {opacity:0;transform:translateY(-10px);} to {opacity:1;transform:translateY(0);} }
+        @keyframes fadeInUp { from {opacity:0;transform:translateY(30px);} to {opacity:1;transform:translateY(0);} }
+        @keyframes float { 0%,100% { transform: translateY(0);} 50% { transform: translateY(-10px);} }
+        @keyframes aparecer { from {opacity:0;transform:scale(0.85);} to {opacity:1;transform:scale(1);} }
+
+        footer {
+            text-align: center;
+            font-size: 1.1em;
+            margin: 40px 0;
+            padding: 20px;
+            background: #e5d2b7;
+            width: 100%;
+            animation: fadeIn 4s ease-in-out;
+        }
+    </style>
+</head>
+
+<body>
+
+<h1>Mi Álbum de Amor para Ti</h1>
+<p class="intro">Un viaje a través de nuestros momentos más preciosos. Cada foto cuenta una historia de amor eterno.</p>
+
+<h2>Nuestros Momentos Especiales</h2>
+
+<!-- GALERÍA -->
+<div class="galeria">
+
+    <div class="fila">
+        <div class="foto foto-grande decor-flores">
+            <img src="imagenes/juntitos.jpg">
+            <h2>y ese pollo?👀</h2>
+        </div>
+
+        <div class="foto foto-pequena">
+            <img src="imagenes/gato.png">
+            <h2>Igualita a ti mi amor👀</h2>
+        </div>
+    </div>
+
+    <div class="fila">
+        <div class="foto foto-pequena">
+            <img src="imagenes/mi bebe chiquita.jpg">
+            <h2>Que niña tan bellaa</h2>
+        </div>
+
+        <h2>Que bellossssss😭</h2>
+
+        <div class="foto foto-grande decor-estrellas">
+            <img src="imagenes/grande.png">
+        </div>
+    </div>
+
+    <div class="fila">
+        <div class="foto foto-grande decor-rosas">
+            <img src="imagenes/juntos x2.jpg">
+            <h2>Pechichandonos jeje</h2>
+        </div>
+
+        <div class="foto foto-pequena">
+            <img src="imagenes/juntos abrazados.png">
+        </div>
+
+        <h3>Yo tan feliz :)</h3>
+    </div>
+
+    <div class="fila">
+        <div class="foto foto-pequena">
+            <img src="imagenes/copito.jpg">
+            <h2>COPITOOOO🥺</h2>
+        </div>
+
+        <div class="foto foto-grande decor-mariposas">
+            <img src="imagenes/hijosss.jpg">
+            <h2>Mis tres amores hermosos🥰</h2>
+        </div>
+    </div>
+
+    <div class="fila">
+        <div class="foto foto-grande decor-sol">
+            <img src="imagenes/viaje.jpg">
+            <h2>Juntos💗</h2>
+        </div>
+
+        <div class="foto foto-pequena">
+            <img src="imagenes/ojos hermosos.jpg">
+             <h2>Los ojos más hermosos🌟</h2>
+        </div>
+    </div>
+
+</div>
+
+<p class="mensaje">Te amo con todo mi corazón. Estos recuerdos son solo el comienzo de nuestra historia ❤️</p>
+
+<!-- 🎵 MÚSICA -->
+<section class="musica-section">
+    <h1 class="titulo-musica">LA MUSICA QUE ME HACE RECORDARTE</h1>
+
+    <div class="musica-contenedor">
+
+        <div class="musica-item">
+            <img src="imagenes/Musica/disco.png" class="disco">
+            <div class="cancion-slot">
+                <img class="cancion-img" src="imagenes/Musica/limon y sal.png">
+            </div>
+        </div>
+
+        <div class="musica-item">
+            <img src="imagenes/Musica/disco.png" class="disco">
+            <div class="cancion-slot">
+                <img class="cancion-img" src="imagenes/Musica/weltita.png">
+            </div>
+        </div>
+
+        <div class="musica-item">
+            <img src="imagenes/Musica/disco.png" class="disco">
+            <div class="cancion-slot">
+                <img class="cancion-img" src="imagenes/Musica/hawai.png">
+            </div>
+        </div>
+
+    </div>
+
+    <p class="dedicatoria">
+        Estas canciones te las dedico porque cada vez que leo la letra de estas canciones me hace recordar
+        lo bonito y bella persona que tengo en mi vida y cuánto la amo.
+    </p>
+</section>
+
+<!-- POEMA -->
+<div class="poema-container">
+    <img src="Carta/carta.png" class="carta-cerrada" id="carta">
+
+    <div class="poema-fondo" id="poemaFondo">
+        
+        <div class="poema-flex">
+
+            <!-- TEXTO -->
+            <div class="poema-texto">
+                <h1>My love star</h1>
+                <p>
+                    Eres la luz más bonita que llegó a mi vida,<br>
+                    la razón de mis sonrisas y mis días felices.<br><br>
+                    Gracias por existir, mi amor.<br>
+                    Eres la estrella quiero mirar para siempre aunque a veces
+                    tu luz se opaque o te pierda de vista, siempre sabras Que
+                    tienes un brillo unico y maravilloso tan bella mi niña hermosa
+                    y encatadora que cada vez que la veo logro ver la belleza impresionante
+                    que tiene como fisicamente y internamente. Mi pipona tierna te amo
+                    tanto la culpable de mi dias llenos de amor de hacerte extrañarte tanto me
+                    esta volviendo loco xd. Te amo mi amor.
+                </p>
+            </div>
+
+            <!-- IMAGEN PEQUEÑA -->
+            <img src="imagenes/snoopy y pochaco.png" class="poema-imagen">
+
+        </div>
+
+    </div>
+</div>
+
+<footer>4 meses de nuestro amor. 💕</footer>
+
+<!-- Scripts -->
+<script>
+    document.querySelectorAll(".foto img").forEach(img => {
+        img.addEventListener("click", () => img.classList.toggle("mostrar"));
+    });
+
+    document.getElementById("carta").addEventListener("click", () => {
+        document.getElementById("poemaFondo").style.display = "block";
+        document.getElementById("carta").style.display = "none";
+    });
+</script>
+
+</body>
+</html>
